@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FELIMAESTRO UNDERCAVES - Viatusi na Nguo za Ndani za Wanaume">
+    <title>FELIMAESTRO UNDERCAVES | Staili na Ubora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+
+        /* HEADER STYLES */
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&h=300&fit=crop') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1a1a1a;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .business-name {
+            position: relative;
+            z-index: 1;
+        }
+
+        .business-name h1 {
+            font-size: 4em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(to right, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .business-name p {
+            font-size: 1.5em;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #1a1a1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 20px;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #1a1a1a;
+            position: relative;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #d4af37, #ffd700);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* PRODUCTS GRID */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            color: #d4af37;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price-tag {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            padding: 5px 15px;
+            border-radius: 20px;
+            color: #ffd700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        /* ORDER FORM */
+        .order-section {
+            background: linear-gradient(135deg, white 0%, #f9f9f9 100%);
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            border: 2px solid #d4af37;
+        }
+
+        .order-form {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: #1a1a1a;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 0;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .cta-note {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+        }
+
+        .social-links h3 {
+            margin-bottom: 20px;
+            color: #d4af37;
+            font-size: 1.5em;
+        }
+
+        .instagram-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .instagram-links a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a1a1a;
+        }
+
+        .instagram-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .instagram-links a::before {
+            content: '@';
+            font-size: 1.2em;
+            color: #000;
+        }
+
+        .location {
+            font-size: 1.3em;
+            margin: 25px 0;
+            color: #d4af37;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .phones {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .phone-link {
+            color: #ffd700;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+
+        .phone-link:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .phone-link::before {
+            content: '📞 ';
+            margin-right: 5px;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .business-name h1 {
+                font-size: 2.5em;
+            }
+
+            .business-name p {
+                font-size: 1.2em;
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav li {
+                margin: 5px 0;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .product-price {
+                font-size: 1.2em;
+            }
+
+            .instagram-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .order-section {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* SCROLL TO TOP BUTTON */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: #1a1a1a;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">FM</div>
+        <div class="business-name">
+            <h1>FELIMAESTRO</h1>
+            <p>UNDERCAVES</p>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#viatu">Viatu</a></li>
+            <li><a href="#order">Oda</a></li>
+            <li><a href="#mawasiliano">Mawasiliano</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- VITU SECTION -->
+        <section id="viatu" class="fade-in-up">
+            <h2 class="section-title">TUNAYO VITU BORA KWA WANAUME</h2>
+            <p class="section-subtitle">Viatusi vya Hali ya Juu na Staili ya Kipekee</p>
+
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="Viatusi Classic" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Leather Sneakers</h3>
+                        <p class="product-price"><span class="price-tag">TSh 85,000</span></p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=300&fit=crop" alt="Formal Shoes" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Executive Oxford Shoes</h3>
+                        <p class="product-price"><span class="price-tag">TSh 120,000</span></p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=300&fit=crop" alt="Sport Shoes" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Athletic Sport Runners</h3>
+                        <p class="product-price"><span class="price-tag">TSh 95,000</span></p>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1605348532760-6752d2c7d024?w=400&h=300&fit=crop" alt="Casual Loafers" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Casual Leather Loafers</h3>
+                        <p class="product-price"><span class="price-tag">TSh 75,000</span></p>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=300&fit=crop" alt="Boots" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Ankle Leather Boots</h3>
+                        <p class="product-price"><span class="price-tag">TSh 110,000</span></p>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=300&fit=crop" alt="Slippers" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Comfort Slippers</h3>
+                        <p class="product-price"><span class="price-tag">TSh 45,000</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDER FORM SECTION -->
+        <section id="order" class="order-section fade-in-up">
+            <h2 class="section-title">Fanya Oda Yako Leo</h2>
+            <p class="section-subtitle">Tunajibu haraka na tunasafirisha popote Zanzibar</p>
+
+            <form class="order-form" id="orderForm">
+                <div class="form-group">
+                    <label for="name">Jina Lako Kamili:</label>
+                    <input type="text" id="name" name="name" placeholder="Mfano: Juma Hassan" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Namba ya Simu:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Mfano: 0775431993" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="product">Chagua Bidhaa:</label>
+                    <select id="product" name="product" required>
+                        <option value="">-- Chagua Bidhaa --</option>
+                        <option value="Classic Leather Sneakers">Classic Leather Sneakers - TSh 85,000</option>
+                        <option value="Executive Oxford Shoes">Executive Oxford Shoes - TSh 120,000</option>
+                        <option value="Athletic Sport Runners">Athletic Sport Runners - TSh 95,000</option>
+                        <option value="Casual Leather Loafers">Casual Leather Loafers - TSh 75,000</option>
+                        <option value="Ankle Leather Boots">Ankle Leather Boots - TSh 110,000</option>
+                        <option value="Premium Comfort Slippers">Premium Comfort Slippers - TSh 45,000</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="size">Ukubwa (Size):</label>
+                    <select id="size" name="size" required>
+                        <option value="">-- Chagua Ukubwa --</option>
+                        <option value="38">38 EU / 5 UK</option>
+                        <option value="39">39 EU / 6 UK</option>
+                        <option value="40">40 EU / 6.5 UK</option>
+                        <option value="41">41 EU / 7 UK</option>
+                        <option value="42">42 EU / 8 UK</option>
+                        <option value="43">43 EU / 9 UK</option>
+                        <option value="44">44 EU / 10 UK</option>
+                        <option value="45">45 EU / 11 UK</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Kiasi (Quantity):</label>
+                    <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Eneo Uliopo:</label>
+                    <input type="text" id="location" name="location" placeholder="Mfano: Kisakasaka, Unguja" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Ujumbe Maalum (Sio Lazima):</label>
+                    <textarea id="message" name="message" placeholder="Naomba upande mweusi wa viatu..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Tuma Oda</button>
+                <p class="cta-note">Tutakupigia simu kwa marejesho ya haraka!</p>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="mawasiliano">
+        <div class="footer-content">
+            <div class="social-links">
+                <h3>Follow Us on Instagram</h3>
+                <div class="instagram-links">
+                    <a href="https://instagram.com/_.felinho13" target="_blank">_.felinho13</a>
+                    <a href="https://instagram.com/_therealsurngeon" target="_blank">_therealsurngeon</a>
+                </div>
+            </div>
+
+            <p class="location">
+                <strong>TUNAPATIKANA:</strong><br>
+                KISAKASAKA, UNGUJA - ZANZIBAR
+            </p>
+
+            <p class="phones">
+                <a href="tel:+255775431993" class="phone-link">0775431993</a> / 
+                <a href="tel:+255652387301" class="phone-link">0652387301</a>
+            </p>
+
+            <div class="copyright">
+                <p>&copy; 2024 FELIMAESTRO UNDERCAVES. All Rights Reserved.</p>
+                <p>Style Meets Comfort</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <div class="scroll-top" id="scrollTop">▲</div>
+
+    <script>
+        // SMOOTH SCROLLING
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // FORM SUBMISSION
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const orderDetails = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                product: formData.get('product'),
+                size: formData.get('size'),
+                quantity: formData.get('quantity'),
+                location: formData.get('location'),
+                message: formData.get('message')
+            };
+
+            // Create WhatsApp message
+            const whatsappMessage = `*ODA MPYA FELIMAESTRO*%0A%0A👤 *Jina:* ${orderDetails.name}%0A📱 *Simu:* ${orderDetails.phone}%0A👞 *Bidhaa:* ${orderDetails.product}%0A📏 *Ukubwa:* ${orderDetails.size}%0A🔢 *Kiasi:* ${orderDetails.quantity}%0A📍 *Eneo:* ${orderDetails.location}%0A💬 *Ujumbe:* ${orderDetails.message || 'Hakuna'}%0A%0A*Jumla:* TSh ${calculateTotal(orderDetails.product, orderDetails.quantity)}`;
+
+            // Send to WhatsApp (you can change to your business WhatsApp number)
+            const phoneNumber = '255775431993'; // Remove leading zero and add country code
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+
+            // Show confirmation (optional - you can remove this if you prefer only WhatsApp)
+            alert('Oda yako imetumwa! Tutakupigia simu kwa marejesho haraka.');
+            this.reset();
+        });
+
+        // CALCULATE TOTAL
+        function calculateTotal(product, quantity) {
+            const prices = {
+                'Classic Leather Sneakers': 85000,
+                'Executive Oxford Shoes': 120000,
+                'Athletic Sport Runners': 95000,
+                'Casual Leather Loafers': 75000,
+                'Ankle Leather Boots': 110000,
+                'Premium Comfort Slippers': 45000
+            };
+            
+            const price = prices[product] || 0;
+            return (price * parseInt(quantity)).toLocaleString();
+        }
+
+        // SCROLL TO TOP BUTTON
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.pageYOffset > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        });
+
+        document.getElementById('scrollTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ANIMATE ON SCROLL
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
